@@ -58,7 +58,7 @@
                                 @php
                                     $stockQuantity = rtrim(rtrim(number_format((float) $product->stock_quantity, 3, '.', ','), '0'), '.');
                                 @endphp
-                                <span class="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full border border-white/20 px-2 py-0.5 text-[10px] font-semibold shadow-sm {{ (float) $product->stock_quantity > 0 ? 'bg-emerald-800/90 text-white' : 'bg-slate-800/90 text-white' }}">
+                                <span class="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full border border-white/20 px-2 py-0.5 text-[10px] font-semibold shadow-sm {{ (float) $product->stock_quantity > 0 ? 'bg-[#01553d] text-white' : 'bg-slate-800/90 text-white' }}">
                                     <span class="h-1 w-1 rounded-full {{ (float) $product->stock_quantity > 0 ? 'bg-emerald-300' : 'bg-slate-300' }}"></span>
                                     {{ $stockQuantity }} in stock
                                 </span>
