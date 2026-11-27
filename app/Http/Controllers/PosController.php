@@ -79,7 +79,8 @@ class PosController extends Controller
                 });
             })
             ->with('terminal')
-            ->orderBy('name')
+            ->orderByDesc('synced_at')
+            ->orderByDesc('id')
             ->paginate(15)
             ->withQueryString();
 
