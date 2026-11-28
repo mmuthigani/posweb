@@ -608,6 +608,28 @@ class DesktopPosSyncTest extends TestCase
         $this->assertTrue(Hash::check('replacement-password', $user->fresh()->password));
     }
 
+    public function test_terminal_report_uses_qualified_sales_filters_and_displays_totals(): void
+    {
+        [$terminal] = $this->registeredTerminal();
+        $this->createSale($terminal, 19, 'KDP-REPORT-19');
+        $owner = $terminal->business->users()->create([
+            'name' => 'Store Owner',
+            'email' => 'reports-owner@example.test',
+            'password' => 'password-password',
+            'role' => 'owner',
+            'is_active' => true,
+        ]);
+        $today = now(config('app.business_timezone'))->toDateString();
+
+        $this->actingAs($owner)
+            ->get(route('reports.index', ['type' => 'terminals', 'from' => $today, 'to' => $today]))
+            ->assertOk()
+            ->assertSee('Terminal performance')
+            ->assertSee('Sales leaders')
+            ->assertSee('Test till')
+            ->assertSee('KES 50.00');
+    }
+
     private function registeredTerminal(): array
     {
         $business = Business::query()->create([

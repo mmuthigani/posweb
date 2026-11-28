@@ -21,4 +21,16 @@ class DocumentationRouteTest extends TestCase
             ->assertSee('href="' . route('documentation') . '"', false)
             ->assertSee('/documentation');
     }
+
+    public function test_favicon_routes_serve_the_image_files(): void
+    {
+        $this->get('/favicon.svg')
+            ->assertOk()
+            ->assertHeader('content-type', 'image/svg+xml')
+            ->assertSee('<svg', false);
+
+        $this->get('/favicon.ico')
+            ->assertOk()
+            ->assertHeader('content-type', 'image/x-icon');
+    }
 }

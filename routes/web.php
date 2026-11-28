@@ -10,6 +10,26 @@ use App\Http\Middleware\RequireAdministrator;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
 
+Route::get('/favicon.svg', function () {
+    $path = public_path('favicon.svg');
+    abort_unless(is_file($path), 404);
+
+    return response()->file($path, [
+        'Content-Type' => 'image/svg+xml',
+        'Cache-Control' => 'public, max-age=3600',
+    ]);
+});
+
+Route::get('/favicon.ico', function () {
+    $path = public_path('favicon.ico');
+    abort_unless(is_file($path), 404);
+
+    return response()->file($path, [
+        'Content-Type' => 'image/x-icon',
+        'Cache-Control' => 'public, max-age=3600',
+    ]);
+});
+
 Route::get('/clear', function () {
     Artisan::call('cache:clear');
     Artisan::call('config:clear');

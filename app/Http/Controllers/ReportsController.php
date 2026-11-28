@@ -118,9 +118,9 @@ class ReportsController extends Controller
     private function salesBetween(string $from, string $to): Builder
     {
         return PosSale::query()
-            ->where('business_id', Auth::user()->business_id)
-            ->when(! Auth::user()->isAdministrator(), fn (Builder $query) => $query->whereIn('terminal_id', Auth::user()->assignedTerminalIds()))
-            ->whereBetween('sold_at', $this->utcDateRange($from, $to));
+            ->where('pos_sales.business_id', Auth::user()->business_id)
+            ->when(! Auth::user()->isAdministrator(), fn (Builder $query) => $query->whereIn('pos_sales.terminal_id', Auth::user()->assignedTerminalIds()))
+            ->whereBetween('pos_sales.sold_at', $this->utcDateRange($from, $to));
     }
 
     private function validatedDates(Request $request): array
